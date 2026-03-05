@@ -1,0 +1,20 @@
+name: Two-Job Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Echo Hello
+        run: echo "hello woRlD"
+
+  second-job:
+    needs: first-job   # هيشتغل بعد نجاح first-job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Echo Bye
+        run: echo "goodbye woRlD"
